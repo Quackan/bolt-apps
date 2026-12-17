@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "deadline-clock",
+  "title": "Deadline Clock",
+  "role": "People working to UTC cutoffs in Vietnam, Thailand or western Indonesia",
+  "saves": "Checking whether each deadline lands on the next local day",
+  "summary": "Type =deadline-clock and paste UTC deadlines. See UTC+7 beside each source time, with a day marker. Check unfamiliar lines before relying on them.",
+  "author": {
+    "name": "Quackan",
+    "link": "https://github.com/Quackan"
+  },
+  "tier": 2,
+  "permissions": [
+    "copies_to_clipboard",
+    "reads_launcher_input"
+  ],
+  "tests": [
+    {
+      "kind": "transform",
+      "target": "deadline-clock",
+      "name": "midnight boundary and multiple titles",
+      "input": "16:59 UTC Poster\n17:00 UTC Film",
+      "expect": "23:59 UTC+7 (same day) | 16:59 UTC Poster\n00:00 UTC+7 (next day) | 17:00 UTC Film"
+    },
+    {
+      "kind": "transform",
+      "target": "deadline-clock",
+      "name": "year boundary with original UTC date",
+      "input": "2026-12-31T23:50Z Cut",
+      "expect": "06:50 UTC+7 (next day) | 2026-12-31T23:50Z Cut"
+    },
+    {
+      "kind": "transform",
+      "target": "deadline-clock",
+      "name": "do not infer local zones or guess missing minutes",
+      "input": "12:00 CST A\n00:60 UTC B\n24:00Z C\n07:30",
+      "expect": "CHECK | 12:00 CST A\nCHECK | 00:60 UTC B\nCHECK | 24:00Z C\nCHECK | 07:30"
+    },
+    {
+      "kind": "transform",
+      "target": "deadline-clock",
+      "name": "leading spaces, no label and UTC midnight",
+      "input": "  00:05z",
+      "expect": "07:05 UTC+7 (same day) | 00:05z"
+    },
+    {
+      "kind": "transform",
+      "target": "deadline-clock",
+      "name": "preserve another time in the title",
+      "input": "2027-02-22 08:01 UTC Cut by 12:00 UTC",
+      "expect": "15:01 UTC+7 (same day) | 2027-02-22 08:01 UTC Cut by 12:00 UTC"
+    }
+  ]
+}
