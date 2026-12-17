@@ -1,0 +1,22 @@
+[
+  {
+    "input": "16:59 UTC Poster",
+    "output": "23:59 UTC+7 (same day) | 16:59 UTC Poster"
+  },
+  {
+    "input": "17:00 UTC Film",
+    "output": "00:00 UTC+7 (next day) | 17:00 UTC Film"
+  },
+  {
+    "input": "2026-12-31T23:50Z Cut",
+    "output": "06:50 UTC+7 (next day) | 2026-12-31T23:50Z Cut"
+  },
+  {
+    "input": "09:45 CST Press",
+    "output": "CHECK | 09:45 CST Press"
+  },
+  {
+    "input": "",
+    "output": "5 manifest examples passed\n1,440 UTC minutes passed in both forms\nYear boundary and midnight passed\n7 ambiguous or invalid examples flagged"
+  }
+]
